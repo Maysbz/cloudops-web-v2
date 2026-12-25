@@ -24,11 +24,13 @@ export default function Navbar({ onUser }: { onUser?: (user: User) => void }) {
   }, [onUser]);
 
   return (
-    <nav className="mb-6 flex items-center gap-4 border-b pb-3">
-      <strong>CloudOps</strong>
+    <nav className="mb-6 flex flex-wrap items-center gap-4 whitespace-nowrap border-b pb-3">      <strong>CloudOps</strong>
       <Link href="/dashboard">Tableau de bord</Link>
       <Link href="/servers">Serveurs</Link>
       <Link href="/alerts">Alertes</Link>
+      <Link href="/applications">Applications</Link>
+      <Link href="/projects">Projets</Link>
+      {user?.role === 'ADMIN' && <Link href="/users">Utilisateurs</Link>}
       <span className="ml-auto">{user && `${user.fullName} (${user.role})`}</span>
       <button className="rounded border px-3 py-1" onClick={logout}>Déconnexion</button>
     </nav>
