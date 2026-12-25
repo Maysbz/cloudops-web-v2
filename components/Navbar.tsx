@@ -28,6 +28,7 @@ export default function Navbar({ onUser }: { onUser?: (user: User) => void }) {
       <strong>CloudOps</strong>
       <Link href="/dashboard">Tableau de bord</Link>
       <Link href="/servers">Serveurs</Link>
+      <Link href="/alerts">Alertes</Link>
       <span className="ml-auto">{user && `${user.fullName} (${user.role})`}</span>
       <button className="rounded border px-3 py-1" onClick={logout}>Déconnexion</button>
     </nav>
